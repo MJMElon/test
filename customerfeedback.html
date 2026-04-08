@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Feedback - MJM Nursery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:     #f7f4ee;
+      --ivory:     #fdfcf8;
+      --sage:      #7a9e7e;
+      --sage-dark: #4f7a54;
+      --earth:     #a0714f;
+      --text:      #2a2d23;
+      --muted:     #7a7d70;
+      --border:    #ddd8cc;
+      --gold:      #e0b354;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .feedback-container {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3.5rem;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,.05);
+      text-align: center;
+    }
+
+    .feedback-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .feedback-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── STAR RATING ── */
+    .star-rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .star-rating input {
+      display: none;
+    }
+
+    .star-rating label {
+      font-size: 3rem;
+      color: #ddd;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+      color: var(--gold);
+    }
+
+    .star-rating label:hover {
+      transform: scale(1.1);
+    }
+
+    /* ── FORM ELEMENTS ── */
+    .form-group {
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+      min-height: 120px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(122,158,126,.15);
+    }
+
+    .btn-submit {
+      background: var(--sage-dark);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--sage);
+      transform: translateY(-2px);
+    }
+
+    /* ── SUCCESS MESSAGE ── */
+    .success-msg {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .success-msg.active {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .feedback-container { padding: 2rem 1.5rem; }
+      .feedback-header h1 { font-size: 1.8rem; }
+      .star-rating label { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="feedback-container">
+    
+    <div id="feedbackFormWrapper">
+      <div class="feedback-header">
+        <h1>Leave Feedback</h1>
+        <p>How was your experience with MJM Nursery? We'd love to hear from you.</p>
+      </div>
+
+      <form id="feedbackForm">
+        
+        <div class="star-rating">
+          <input type="radio" id="star5" name="rating" value="5" required />
+          <label for="star5" title="5 stars">★</label>
+          
+          <input type="radio" id="star4" name="rating" value="4" />
+          <label for="star4" title="4 stars">★</label>
+          
+          <input type="radio" id="star3" name="rating" value="3" />
+          <label for="star3" title="3 stars">★</label>
+          
+          <input type="radio" id="star2" name="rating" value="2" />
+          <label for="star2" title="2 stars">★</label>
+          
+          <input type="radio" id="star1" name="rating" value="1" />
+          <label for="star1" title="1 star">★</label>
+        </div>
+
+        <div class="form-group">
+          <label for="comments">Tell us more about your experience:</label>
+          <textarea id="comments" name="comments" placeholder="Write your comments here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Feedback</button>
+      </form>
+    </div>
+
+    <div id="successMessage" class="success-msg">
+      <div class="success-icon">🌱</div>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem;">Thank You!</h2>
+      <p style="color: var(--muted);">Your feedback has been submitted successfully. We appreciate your support.</p>
+      <a href="index.html" style="display: inline-block; margin-top: 1.5rem; color: var(--sage-dark); font-weight: 500; text-decoration: none;">&larr; Back to Home</a>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent page reload
+      
+      // Check if a star rating is selected
+      const rating = document.querySelector('input[name="rating"]:checked');
+      if (!rating) {
+        alert("Please select a star rating before submitting.");
+        return;
+      }
+
+      // Hide the form and show the success message
+      document.getElementById('feedbackFormWrapper').style.display = 'none';
+      document.getElementById('successMessage').classList.add('active');
+    });
+  </script>
+
+</body>
+</html>
